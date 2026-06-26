@@ -1,0 +1,160 @@
+local PetDataModule = {}
+
+-- All Adopt Me pets organized by rarity
+local PETS = {
+	Common = {
+		"Dog", "Cat", "Chicken", "Cow", "Pig", "Sheep", "Rabbit", "Mouse",
+		"Otter", "Buffalo", "Chocolate Labrador", "Dingo", "Fennec Fox",
+		"Ground Sloth", "Puma", "Snow Cat", "Tasmanian Tiger", "Warthog",
+		"Wolf", "Bandicoot", "Dugong", "Mongoose", "Triceratops",
+		"Pterodactyl", "Stegosaurus", "Dilophosaurus", "Glyptodon",
+		"Mammoth", "Sabertooth Tiger", "Woolly Rhino"
+	},
+	Uncommon = {
+		"Australian Kelpie", "Beaver", "Bunny", "Capybara", "Dolphin",
+		"Drake", "Emu", "Frog", "Hedgehog", "Koala", "Lunar Ox",
+		"Monkey", "Musk Ox", "Ox", "Panda", "Polar Bear", "Red Panda",
+		"Robin", "Shiba Inu", "Snowman", "Swan", "Turkey", "White Tiger",
+		"Woodpecker", "Yeti", "Zebra", "Poodle", "Salamander", "Turtle"
+	},
+	Rare = {
+		"Arctic Fox", "Arctic Hare", "Brown Bear", "Business Monkey",
+		"Clownfish", "Corgi", "Dilophosaurus", "Elf Hedgehog", "Elf Shrew",
+		"Evil Dachshund", "Flamingo", "Ghost Bunny", "Hippo", "Horse",
+		"Husky", "Hydra", "Ice Golem", "Jellyfish", "Lamb", "Lion",
+		"Llama", "Lunar Tiger", "Mecha Cat", "Mecha Dog", "Merhorse",
+		"Metal Ox", "Narwhal", "Octopus", "Panda Bear", "Peacock",
+		"Phoenix", "Platypus", "Pomeranian", "Puffin", "Puma",
+		"Queen Bee", "Red Squirrel", "Reindeer", "Rhino", "Rock",
+		"Royal Palace Spaniel", "Sasquatch", "Scarecrow", "Scorpion",
+		"Sea Horse", "Shetland Pony", "Shrew", "Silly Duck", "Sloth",
+		"Snow Leopard", "Snow Owl", "Snow Puma", "Snowman", "Spinosaurus",
+		"Starfish", "St. Bernard", "Stegosaurus", "Swamp", "Swordfish",
+		"T-Rex", "Toucan", "Toy Poodle", "Turkey", "Unicorn",
+		"Velociraptor", "Water Buffalo", "Wild Boar", "Winged Horse",
+		"Woolly Mammoth", "Wyvern", "Yule Log Dog", "Zombie Buffalo"
+	},
+	UltraRare = {
+		"Albino Bat", "Albino Monkey", "Albino Gorilla", "Arctic Reindeer",
+		"Bat Dragon", "Blue Dog", "Candy Floss", "Crow", "Diamond Dragon",
+		"Diamond Griffin", "Diamond Ladybug", "Diamond Unicorn",
+		"Evil Unicorn", "Frost Dragon", "Frost Fury", "Giraffe",
+		"Golden Dragon", "Golden Griffin", "Golden Ladybug", "Golden Penguin",
+		"Golden Rat", "Golden Unicorn", "Griffin", "Guardian Lion",
+		"King Bee", "Kitsune", "Kangaroo", "Lava Dragon", "Lion",
+		"Magic Door", "Mega Neon", "Mega Neon Cat", "Mega Neon Dog",
+		"Neon Bat", "Neon Cat", "Neon Dog", "Neon Dragon", "Neon Unicorn",
+		"Owl", "Parrot", "Pink Cat", "Queen Bee", "Shadow Dragon",
+		"Skelly Rex", "Snow Owl", "Squid", "Tombstone", "Turtle",
+		"Unicorn", "Werewolf", "Wild Boar", "Winged Tiger", "Zombie Buffalo"
+	},
+	Legendary = {
+		"Bat Dragon", "Candy Cannon", "Christmas Egg", "Cloud Car",
+		"Dark Dragon", "Diamond Dragon", "Diamond Griffin", "Diamond Ladybug",
+		"Diamond Unicorn", "Diamond Mummy Cat", "Diamond Skeleton T-Rex",
+		"Diamond Zombie Buffalo", "Evil Unicorn", "Flamingo", "Frost Dragon",
+		"Frost Fury", "Ghost Dragon", "Giraffe", "Golden Dragon",
+		"Golden Griffin", "Golden Ladybug", "Golden Penguin", "Golden Rat",
+		"Golden Unicorn", "Griffin", "Guardian Lion", "Hedgehog",
+		"King Monkey", "Kitsune", "Lava Dragon", "Lion", "Mega Neon",
+		"Mega Neon Cat", "Mega Neon Dog", "Mega Neon Dragon",
+		"Mega Neon Unicorn", "Neon Bat", "Neon Cat", "Neon Dog",
+		"Neon Dragon", "Neon Unicorn", "Owl", "Parrot", "Pink Cat",
+		"Queen Bee", "Shadow Dragon", "Skelly Rex", "Snow Owl",
+		"Squid", "Tombstone", "Turtle", "Unicorn", "Werewolf",
+		"Winged Tiger", "Zombie Buffalo", "Diamond Dragon",
+		"Diamond Griffin", "Diamond Ladybug", "Diamond Unicorn"
+	}
+}
+
+-- Generate all pet variants
+local ALL_PETS = {}
+local PET_ICONS = {}
+
+for rarity, petList in pairs(PETS) do
+	for _, petName in ipairs(petList) do
+		local variants = {"Normal", "Fly", "Ride", "Fly Ride", "Neon", "Mega"}
+		for _, variant in ipairs(variants) do
+			local petId = petName .. "_" .. variant
+			local displayName = variant == "Normal" and petName or variant .. " " .. petName
+			table.insert(ALL_PETS, {
+				id = petId,
+				name = petName,
+				displayName = displayName,
+				variant = variant,
+				rarity = rarity,
+				icon = "rbxassetid://" .. tostring(math.random(1000000000, 1999999999)) -- Placeholder, replace with actual icons
+			})
+		end
+	end
+end
+
+PetDataModule.PETS = ALL_PETS
+PetDataModule.MAX_SPAWNED_PETS = 4
+
+-- Get pet by ID
+function PetDataModule.getPetById(petId)
+	for _, pet in ipairs(ALL_PETS) do
+		if pet.id == petId then
+			return pet
+		end
+	end
+	return nil
+end
+
+-- Get pets by rarity
+function PetDataModule.getPetsByRarity(rarity)
+	local result = {}
+	for _, pet in ipairs(ALL_PETS) do
+		if pet.rarity == rarity then
+			table.insert(result, pet)
+		end
+	end
+	return result
+end
+
+-- Get all unique pet names
+function PetDataModule.getPetNames()
+	local names = {}
+	for _, pet in ipairs(ALL_PETS) do
+		if not names[pet.name] then
+			names[pet.name] = true
+		end
+	end
+	local result = {}
+	for name in pairs(names) do
+		table.insert(result, name)
+	end
+	return result
+end
+
+-- Get variants for a pet
+function PetDataModule.getVariants(petName)
+	local variants = {}
+	for _, pet in ipairs(ALL_PETS) do
+		if pet.name == petName then
+			table.insert(variants, pet.variant)
+		end
+	end
+	return variants
+end
+
+-- Rarity colors for UI
+PetDataModule.RARITY_COLORS = {
+	Common = Color3.fromRGB(190, 190, 190),
+	Uncommon = Color3.fromRGB(85, 255, 85),
+	Rare = Color3.fromRGB(85, 170, 255),
+	UltraRare = Color3.fromRGB(255, 85, 255),
+	Legendary = Color3.fromRGB(255, 170, 0)
+}
+
+-- Rarity order for sorting
+PetDataModule.RARITY_ORDER = {
+	Common = 1,
+	Uncommon = 2,
+	Rare = 3,
+	UltraRare = 4,
+	Legendary = 5
+}
+
+return PetDataModule
